@@ -1,0 +1,24 @@
+
+// Boolean variable determines which theme is selected.
+$use-blue-theme: true;
+
+// Define the available toggle colors.
+$blue-color: #3B82F6;
+$green-color: #22C55E;
+
+// Set a default color.
+$active-color: $green-color;
+
+// Use SASS conditional directives to select a color.
+@if $use-blue-theme == true {
+  $active-color: $blue-color;
+} @else {
+  $active-color: $green-color;
+}
+
+// Apply the selected color to checked OCS toggles.
+#preparedness-dashboard {
+  .ocs__toggle-input:checked + .ocs__toggle-track {
+    background: $active-color;
+  }
+}
